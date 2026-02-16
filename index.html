@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bugasia - To do list</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: -2;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    width: 100%;
+    max-width: 550px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header-icon {
+    color: #667eea;
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #2d3436;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #95a5a6;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    justify-content: center;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    min-width: 120px;
+}
+
+.stat-box .label {
+    font-size: 12px;
+    opacity: 0.9;
+    margin-bottom: 5px;
+}
+
+.stat-box .number {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.input-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid #ecf0f1;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+}
+
+input::placeholder {
+    color: #bdc3c7;
+}
+
+.add-btn {
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+}
+
+.add-btn:active {
+    transform: translateY(0);
+}
+
+ul {
+    list-style: none;
+    margin: 20px 0;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+ul::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+ul::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+li {
+    padding: 16px;
+    background: #f8f9fa;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+li:hover {
+    background: #f0f0f0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transform: translateX(4px);
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+li span {
+    flex: 1;
+    color: #2d3436;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+li.completed {
+    opacity: 0.7;
+    background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+    border-left-color: #5fb878;
+}
+
+li.completed span {
+    text-decoration: line-through;
+    color: #7f8c8d;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #95a5a6;
+    display: none;
+}
+
+.empty-icon {
+    font-size: 60px;
+    color: #ecf0f1;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="header-icon">✓</div>
+        <h1>My To Do List</h1>
+        <p class="subtitle">Stay organized and productive!!!</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <div class="label">Total Tasks</div>
+            <div class="number" id="totalCount">0</div>
+        </div>
+        <div class="stat-box">
+            <div class="label">Completed</div>
+            <div class="number" id="completedCount">0</div>
+        </div>
+    </div>
+
+    <div class="input-section">
+        <input type="text" id="taskInput" placeholder="✏️ Add a new task...">
+        <button class="add-btn" onclick="addTask()">+ Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">📝</div>
+        <p>No tasks yet. Add one to get started!</p>
+    </div>
+
+</div>
+
+<script>
+
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const taskText = input.value.trim();
+
+    if (taskText === "") {
+        input.focus();
+        input.style.borderColor = "#e74c3c";
+        setTimeout(() => {
+            input.style.borderColor = "#ecf0f1";
+        }, 1500);
+        return;
+    }
+
+    const li = document.createElement("li");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "checkbox";
+
+    const span = document.createElement("span");
+    span.textContent = taskText;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "delete-btn";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.onclick = function() { deleteTask(this); };
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    checkbox.addEventListener("change", function() {
+        if (this.checked) {
+            li.classList.add("completed");
+        } else {
+            li.classList.remove("completed");
+        }
+        updateStats();
+    });
+
+    document.getElementById("taskList").appendChild(li);
+    document.getElementById("emptyState").style.display = "none";
+
+    input.value = "";
+    input.focus();
+    updateStats();
+}
+
+function deleteTask(button) {
+    const li = button.parentElement;
+    li.style.animation = "fadeOut 0.3s ease-out";
+    li.style.opacity = "0";
+    li.style.transform = "translateX(20px)";
+    
+    setTimeout(() => {
+        li.remove();
+        updateStats();
+        checkEmptyState();
+    }, 300);
+}
+
+function updateStats() {
+    const tasks = document.querySelectorAll("#taskList li");
+    const completed = document.querySelectorAll("#taskList li.completed").length;
+    
+    document.getElementById("totalCount").textContent = tasks.length;
+    document.getElementById("completedCount").textContent = completed;
+}
+
+function checkEmptyState() {
+    const taskList = document.getElementById("taskList");
+    const emptyState = document.getElementById("emptyState");
+    
+    if (taskList.children.length === 0) {
+        emptyState.style.display = "block";
+    } else {
+        emptyState.style.display = "none";
+    }
+}
+
+// Add Enter key support
+document.addEventListener("DOMContentLoaded", function() {
+    const input = document.getElementById("taskInput");
+    input.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    });
+    checkEmptyState();
+});
+
+</script>
+
+</body>
+</html>
